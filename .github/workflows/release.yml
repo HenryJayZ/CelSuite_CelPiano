@@ -41,8 +41,8 @@ jobs:
 
             | Platform | Edition | Format | Description |
             | :--- | :--- | :--- | :--- |
-            | 🐧 **Linux** | Portable Bundle | `.zip` | Full app + both SoundFonts — unzip, `chmod +x run.sh`, `./run.sh` |
-            | 🪟 **Windows** | Portable Bundle | `.zip` | Same bundle — unzip, install Python deps, `run.bat` |
+            | 🐧 **Linux** | Portable AppImage | `.AppImage` | Single-file portable app — `chmod +x`, then run |
+            | 🪟 **Windows** | Portable Single-File | `.exe` | Onefile executable — download and double-click |
 
             **Release assets:** see the files attached to this release (portable bundle zips when built).
 
@@ -67,6 +67,7 @@ jobs:
             <sub>Part of the <b>CelSuite</b> ecosystem - programs you didn't know you needed. Built with love by HenryJayz.</sub>
             </div>
           files: |
-            dist/*.zip
+            dist/*.AppImage
+            dist/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

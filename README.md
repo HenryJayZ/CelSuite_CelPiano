@@ -68,10 +68,10 @@ All portable bundles are published on the Releases tab. Source code lives privat
 
 | Platform | Edition | Format | Description |
 | :--- | :--- | :--- | :--- |
-| 🐧 **Linux** | Portable Bundle | `.zip` | Full app + both SoundFonts (~62 MB) — unzip, `chmod +x run.sh`, `./run.sh` |
-| 🪟 **Windows** | Portable Bundle | `.zip` | Same bundle — unzip, install Python deps, `run.bat` (FluidSynth DLL required, see Quick Setup) |
+| 🐧 **Linux** | Portable AppImage | `.AppImage` | Single-file portable app with bundled Qt/Python, FluidSynth/PortAudio libraries + both SoundFonts — `chmod +x`, then run |
+| 🪟 **Windows** | Portable Single-File | `.exe` | Onefile Nuitka executable with bundled FluidSynth DLLs + both SoundFonts — download and double-click |
 
-Current attached release assets: `CelPiano-2612.24.1.zip` (complete portable bundle with GeneralUser GS + MuseScore General SoundFonts).
+Current attached release assets: `CelSuite.CelPiano-v2612.24.1-Linux-x86_64.AppImage` (Linux) and `CelSuite.CelPiano-v2612.24.1-Windows-x86_64.exe` (Windows) — both complete Nuitka-packaged builds with GeneralUser GS + MuseScore General SoundFonts bundled.
 
 ---
 
@@ -114,7 +114,18 @@ Current attached release assets: `CelPiano-2612.24.1.zip` (complete portable bun
 
 ## 🛠️ Quick Setup
 
-### 🐧 Linux Setup:
+### 🐧 Linux AppImage:
+
+```bash
+chmod +x CelSuite.CelPiano-v2612.24.1-Linux-x86_64.AppImage
+./CelSuite.CelPiano-v2612.24.1-Linux-x86_64.AppImage
+```
+
+### 💻 Windows EXE:
+
+Download `CelSuite.CelPiano-v2612.24.1-Windows-x86_64.exe` and double-click — no install, no Python needed (FluidSynth DLLs are bundled inside).
+
+### 🐧 Linux (from source):
 
 ```bash
 sudo apt install libfluidsynth3 libportaudio2   # Debian/Ubuntu/Mint/MX
@@ -124,7 +135,7 @@ pip install -r requirements.txt
 ./run.sh
 ```
 
-### 💻 Windows Setup:
+### 💻 Windows (from source):
 
 ```bat
 py -3 -m venv .venv && .venv\Scripts\activate
