@@ -1,0 +1,27 @@
+# Closed-Source Standard
+*.py
+celpiano/
+scripts/
+_legacy/
+tools/
+build_nuitka.py
+*.sh
+*.bat
+*.zip
+*.sf2
+*.sf3
+*.txt
+*.log
+*.json
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE
+*.png
+!screenshots/*.png
+.venv/
+venv/
+__pycache__/
+*.pyc
+output/
+dist/

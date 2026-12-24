@@ -1,0 +1,72 @@
+name: CelSuite CelPiano Multi-Platform Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g. v2612.24.1)'
+        required: true
+        default: 'v2612.24.1'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name != '' && github.event.inputs.tag_name || github.ref_name }}
+          name: CelSuite - CelPiano ${{ github.event.inputs.tag_name != '' && github.event.inputs.tag_name || github.ref_name }}
+          make_latest: true
+          body: |
+            <div align="center">
+            <img src="https://raw.githubusercontent.com/HenryJayZ/CelSuite_CelPiano/${{ github.sha }}/banner.webp" alt="CelSuite CelPiano Banner" width="100%" style="border-radius: 12px; max-width: 850px;" />
+
+            # CelSuite - CelPiano ${{ github.event.inputs.tag_name != '' && github.event.inputs.tag_name || github.ref_name }}
+
+            *Instant-play PC keyboard instrument with realistic pianos, choir, strings, brass & winds, organs, pads, bass, guitars, drums — plus your own recorded voice playable across every key.*
+
+            </div>
+
+            ---
+
+            ### 📦 Downloads & Platform Binaries
+
+            | Platform | Edition | Format | Description |
+            | :--- | :--- | :--- | :--- |
+            | 🐧 **Linux** | Portable Bundle | `.zip` | Full app + both SoundFonts — unzip, `chmod +x run.sh`, `./run.sh` |
+            | 🪟 **Windows** | Portable Bundle | `.zip` | Same bundle — unzip, install Python deps, `run.bat` |
+
+            **Release assets:** see the files attached to this release (portable bundle zips when built).
+
+            ---
+
+            ### ✨ What's New in v2612.24.1:
+            - 🎹 Instant-play categories (pianos, choir, strings, brass & winds, organs, pads, bass, guitars, drums) with instant switching and no stuck notes.
+            - 🎚️ Layer blending — stack a second instrument under the first with a smoothed blend.
+            - 🎤 My Voice sampler: record up to 6 s, YIN pitch detection, zero-click loop, Choir Mode, offline presets.
+            - 🎙️ Live Mic → Instrument with RMS gating, hysteresis and median smoothing.
+            - 🎹 Optional hardware MIDI: CC64 sustain, CC7 volume, program change, clean unplug handling.
+            - 🔊 Vectorized Schroeder reverb, allocation-free audio callback (mean 2.60 ms / p99 3.98 ms per 512-frame block @ 48 kHz worst case), soft limiter and master capture.
+            - 🧹 Pass 3 hostile audit fixes: FluidSynth width scaling, YIN DC ordering, mic 6 s cap/rate fallback, focus-out and glissando stuck-note fixes, preset path safety.
+
+            ---
+
+            <div align="center">
+            <img src="https://raw.githubusercontent.com/HenryJayZ/CelSuite_CelPiano/${{ github.sha }}/banner_footer.webp" alt="CelSuite CelPiano Footer" width="100%" style="border-radius: 14px; max-width: 850px;" />
+
+            <br>
+
+            <sub>Part of the <b>CelSuite</b> ecosystem - programs you didn't know you needed. Built with love by HenryJayz.</sub>
+            </div>
+          files: |
+            dist/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
